@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events 2025</title>
+
+  <!-- Optional external stylesheet (nice to keep) -->
+  <link rel="stylesheet" href="./style.css?v=3" />
+
+  <!-- Guaranteed styling (keep for now). You can delete this later once external CSS is working. -->
+  <style>
+  /* --- FORCE the table look inline so we know CSS is applied --- */
+  *{box-sizing:border-box} body{font-family:Inter,Arial,sans-serif;color:#0c1b2a;background:#fff;padding:24px}
+  .app-header{display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;margin-bottom:10px}
+  .title{font-size:clamp(28px,6vw,56px);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+  .controls{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dfe7ee;border-radius:999px;padding:6px 10px}
+  .controls button{border:1px solid #dfe7ee;background:#f7fbff;border-radius:999px;padding:6px 10px;cursor:pointer;font-size:18px}
+  .month-label{font-weight:700}
+  .calendar{max-width:1100px;margin-inline:auto}
+  .calendar-table{width:100%;border-collapse:separate;border-spacing:12px;background:transparent}
+  .calendar-table thead th{background:#fff;text-align:center;font-weight:800;padding:8px 6px;border:1px solid #e6eef4;border-radius:12px;letter-spacing:.6px}
+  .calendar-table td{vertical-align:top;min-height:140px;background:#cfeef7;border:2px solid #a8dbe6;border-radius:18px;padding:10px}
+  .cell-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .cell-date{font-weight:800}
+  .cell-dow{font-size:11px;color:#7d8a99}
+  .cell-events{display:grid;gap:6px}
+  .event{border:1px dashed #88c9da;border-radius:12px;padding:6px 8px;background:rgba(255,255,255,.55)}
+  .event .title{font-weight:700}
+  .event .meta{font-size:12px;color:#123a4a;line-height:1.25}
+  .muted{background:#eaf7fb;border-color:#d6eef6;color:#9aa9b3}
+  .muted .cell-date{color:#9aa9b3}
+  .legend{max-width:1100px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:10px 16px;background:#f7fbff;border:1px solid #e6eef4;padding:10px 12px;border-radius:14px;font-size:14px}
+  .legend strong{margin-right:6px}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title">Events 2025</div>
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous Month">‹</button>
+      <div id="monthLabel" class="month-label"></div>
+      <button id="nextBtn" aria-label="Next Month">›</button>
+    </div>
+  </header>
+
+  <main class="calendar">
+    <!-- TABLE CALENDAR -->
+    <table id="calendarTable" class="calendar-table" aria-label="Monthly calendar">
+      <thead>
+        <tr>
+          <th scope="col">Sun</th>
+          <th scope="col">Mon</th>
+          <th scope="col">Tue</th>
+          <th scope="col">Wed</th>
+          <th scope="col">Thu</th>
+          <th scope="col">Fri</th>
+          <th scope="col">Sat</th>
+        </tr>
+      </thead>
+      <tbody id="calendarBody"></tbody>
+    </table>
+  </main>
+
+  <aside class="legend">
+    <strong>Legend</strong>
+    <span>🎬 Movie Night</span>
+    <span>🏓 Ping Pong Wednesday</span>
+    <span>🧽 Clean Fridge Day</span>
+    <span>🍔 Cook Out</span>
+  </aside>
+
+  <!-- Your script (uses the table + fills #calendarBody) -->
+  <script src="./app.js?v=2"></script>
+</body>
+</html>

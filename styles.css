@@ -1,0 +1,174 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Colors & variables */
+:root {
+  --ink: #0c1b2a;
+  --muted: #7d8a99;
+  --tile: #cfeef7;          /* day tile fill */
+  --tile-border: #a8dbe6;   /* day tile border */
+  --thead: #ffffff;         /* header row */
+  --grid-gap: 12px;
+  --radius: 18px;
+}
+
+/* Page */
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  padding: 24px;
+}
+
+/* Header */
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.title {
+  font-size: clamp(28px, 6vw, 56px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* AUGUST 2025 style */
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dfe7ee;
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+.controls button {
+  border: 1px solid #dfe7ee;
+  background: #f7fbff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.month-label {
+  font-weight: 700;
+}
+
+/* Calendar table */
+.calendar {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.calendar-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: var(--grid-gap); /* spaces between cells */
+  background: transparent;
+}
+.calendar-table thead th {
+  background: var(--thead);
+  text-align: center;
+  font-weight: 800;
+  padding: 8px 6px;
+  border: 1px solid #e6eef4;
+  border-radius: 12px;
+  letter-spacing: 0.6px;
+}
+.calendar-table td {
+  vertical-align: top;
+  min-height: 140px;
+  background: var(--tile);
+  border: 2px solid var(--tile-border); /* visible grid lines */
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+/* Inside each day */
+.cell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.cell-date {
+  font-weight: 800;
+}
+.cell-dow {
+  font-size: 11px;
+  color: var(--muted);
+}
+.cell-events {
+  display: grid;
+  gap: 6px;
+}
+.event {
+  border: 1px dashed #88c9da;
+  border-radius: 12px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.event .title {
+  font-weight: 700;
+}
+.event .meta {
+  font-size: 12px;
+  color: #123a4a;
+  line-height: 1.25;
+}
+
+/* Out-of-month days */
+.muted {
+  background: #eaf7fb;
+  border-color: #d6eef6;
+  color: #9aa9b3;
+}
+.muted .cell-date {
+  color: #9aa9b3;
+}
+
+/* Legend */
+.legend {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  background: #f7fbff;
+  border: 1px solid #e6eef4;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.legend strong {
+  margin-right: 6px;
+}
+
+/* Print friendly */
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .app-header, .legend { display: none; }
+  .calendar { max-width: none; }
+  .calendar-table { border-spacing: 6px; }
+  .calendar-table thead th { border-color: #bbb; }
+  .calendar-table td { background: #e9f7fb; border-color: #bcdfe9; }
+}
+/* Uniform cell size */
+.calendar-table td{
+  height: 160px;              /* fixed height for all cells */
+  overflow: hidden;           /* prevent spillover */
+  position: relative;
+}
+
+/* Inner wrapper we’ll scale */
+.cell-inner{
+  transform-origin: top left; /* scaling anchor */
+}
+
+/* Optional: keep events readable at small scales */
+.cell-events .title{ font-size: clamp(12px, 1.6vw, 14px); }
+.cell-events .meta { font-size: clamp(10px, 1.3vw, 12px); }
